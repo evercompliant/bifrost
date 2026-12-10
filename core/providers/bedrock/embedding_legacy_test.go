@@ -329,7 +329,7 @@ func TestLegacyNovaEmbeddingWireBody(t *testing.T) {
 		wireBody, bifrostErr := providerUtils.CheckContextAndGetRequestBody(
 			ctx,
 			request,
-			func() (providerUtils.RequestBodyWithExtraParams, error) { return reqs[0], nil },
+			func() (*BedrockNovaEmbeddingRequest, error) { return reqs[0], nil },
 		)
 		require.Nil(t, bifrostErr)
 		assert.JSONEq(t, `{
@@ -355,7 +355,7 @@ func TestLegacyNovaEmbeddingWireBody(t *testing.T) {
 		wireBody, bifrostErr := providerUtils.CheckContextAndGetRequestBody(
 			ctx,
 			request,
-			func() (providerUtils.RequestBodyWithExtraParams, error) { return reqs[0], nil },
+			func() (*BedrockNovaEmbeddingRequest, error) { return reqs[0], nil },
 		)
 		require.Nil(t, bifrostErr)
 		assert.JSONEq(t, `{
@@ -464,7 +464,7 @@ func TestToBedrockTitanEmbeddingRequestLegacyImage(t *testing.T) {
 		wireBody, bifrostErr := providerUtils.CheckContextAndGetRequestBody(
 			context.Background(),
 			bifrostReq,
-			func() (providerUtils.RequestBodyWithExtraParams, error) {
+			func() (*BedrockTitanEmbeddingRequest, error) {
 				return ToBedrockTitanEmbeddingRequest(bifrostReq)
 			},
 		)

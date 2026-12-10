@@ -346,7 +346,7 @@ func (provider *BedrockProvider) completeLegacyNovaEmbedding(ctx *schemas.Bifros
 		jsonData, bifrostError := providerUtils.CheckContextAndGetRequestBody(
 			ctx,
 			request,
-			func() (providerUtils.RequestBodyWithExtraParams, error) {
+			func() (*BedrockNovaEmbeddingRequest, error) {
 				return novaReq, nil
 			})
 		if bifrostError != nil {
